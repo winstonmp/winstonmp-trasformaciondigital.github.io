@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>7 Plus - Consultoría con Propósito</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'verde-ambiental': '#4CAF50',
+                        'azul-profesional': '#1E88E5',
+                        'gris-claro': '#F5F5F5'
+                    },
+                    fontFamily: {
+                        'montserrat': ['Montserrat', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Montserrat', sans-serif;
+        }
+        .carousel-item {
+            display: none;
+        }
+        .carousel-item.active {
+            display: block;
+        }
+        .whatsapp-float {
+            position: fixed;
+            width: 60px;
+            height: 60px;
+            bottom: 40px;
+            right: 40px;
+            background-color: #25d366;
+            color: #FFF;
+            border-radius: 50px;
+            text-align: center;
+            font-size: 30px;
+            box-shadow: 2px 2px 3px #999;
+            z-index: 100;
+            transition: all 0.3s;
+        }
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+        }
+        .shadow-soft {
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+    </style>
+</head>
+<body class="bg-white">
+
+    <!-- Header -->
+    <header class="bg-white shadow-soft sticky top-0 z-50">
+        <nav class="container mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <div class="bg-verde-ambiental text-white px-4 py-2 rounded-lg font-bold text-xl">
+                        7 Plus
+                    </div>
+                </div>
+                
+                <!-- Menu -->
+                <div class="hidden md:flex space-x-8">
+                    <a href="#inicio" class="text-gray-700 hover:text-azul-profesional transition duration-300 font-medium">Inicio</a>
+                    <a href="#nosotros" class="text-gray-700 hover:text-azul-profesional transition duration-300 font-medium">Nosotros</a>
+                    <a href="#servicios" class="text-gray-700 hover:text-azul-profesional transition duration-300 font-medium">Servicios</a>
+                    <a href="#noticias" class="text-gray-700 hover:text-azul-profesional transition duration-300 font-medium">Noticias</a>
+                    <a href="#contacto" class="text-gray-700 hover:text-azul-profesional transition duration-300 font-medium">Contacto</a>
+                </div>
+                
+                <!-- Mobile menu button -->
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" class="text-gray-700">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Mobile menu -->
+            <div id="mobile-menu" class="hidden md:hidden mt-4 pb-4">
+                <a href="#inicio" class="block py-2 text-gray-700 hover:text-azul-profesional">Inicio</a>
+                <a href="#nosotros" class="block py-2 text-gray-700 hover:text-azul-profesional">Nosotros</a>
+                <a href="#servicios" class="block py-2 text-gray-700 hover:text-azul-profesional">Servicios</a>
+                <a href="#noticias" class="block py-2 text-gray-700 hover:text-azul-profesional">Noticias</a>
+                <a href="#contacto" class="block py-2 text-gray-700 hover:text-azul-profesional">Contacto</a>
+            </div>
+        </nav>
+        
+        <!-- Banner Carrusel -->
+        <div class="bg-azul-profesional text-white py-3 relative overflow-hidden">
+            <div class="carousel-container">
+                <div class="carousel-item active text-center">
+                    <p class="text-sm md:text-base">🎯 Nuevos cursos de liderazgo disponibles - ¡Inscríbete ahora!</p>
+                </div>
+                <div class="carousel-item text-center">
+                    <p class="text-sm md:text-base">🌱 Certificación ISO 14001 - Consultoría especializada</p>
+                </div>
+                <div class="carousel-item text-center">
+                    <p class="text-sm md:text-base">🚀 Transformación Digital: Automatiza tu empresa</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Inicio -->
+    <section id="inicio" class="bg-gradient-to-br from-gris-claro to-white py-20">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h1 class="text-4xl md:text-6xl font-bold text-gray-800 mb-6 leading-tight">
+                        Transformamos organizaciones desde adentro hacia el futuro
+                    </h1>
+                    <p class="text-xl text-gray-600 mb-8 leading-relaxed">
+                        Consultoría especializada en modelos de gestión, transformación digital y desarrollo de personas con un enfoque sostenible y orientado a resultados.
+                    </p>
+                    <a href="#servicios" class="bg-verde-ambiental text-white px-8 py-4 rounded-full font-semibold text-lg hover:bg-green-600 transition duration-300 shadow-soft inline-block">
+                        Conoce nuestros servicios
+                    </a>
+                </div>
+                <div class="text-center">
+                    <img src="/placeholder.svg?height=400&width=500" alt="Transformación empresarial" class="rounded-lg shadow-soft mx-auto">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Nosotros -->
+    <section id="nosotros" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">Nosotros</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Somos una consultora especializada en transformar organizaciones a través de metodologías innovadoras, tecnología de vanguardia y desarrollo humano integral.
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12 items-center mb-16">
+                <div>
+                    <h3 class="text-2xl font-semibold text-gray-800 mb-4">Nuestra Historia</h3>
+                    <p class="text-gray-600 leading-relaxed mb-6">
+                        Fundada con la visión de crear un impacto positivo en las organizaciones, 7 Plus nació de la necesidad de ofrecer consultoría integral que combine la excelencia técnica con un propósito social y ambiental claro.
+                    </p>
+                    <p class="text-gray-600 leading-relaxed">
+                        Nuestro equipo multidisciplinario cuenta con más de 15 años de experiencia en transformación organizacional, ayudando a empresas de todos los tamaños a alcanzar sus objetivos de manera sostenible.
+                    </p>
+                </div>
+                <div>
+                    <img src="/placeholder.svg?height=300&width=400" alt="Nuestro equipo" class="rounded-lg shadow-soft">
+                </div>
+            </div>
+            
+            <!-- Valores -->
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="text-center p-6 bg-gris-claro rounded-lg">
+                    <div class="bg-verde-ambiental text-white w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-heart text-2xl"></i>
+                    </div>
+                    <h4 class="text-xl font-semibold text-gray-800 mb-2">Pasión</h4>
+                    <p class="text-gray-600">Amamos lo que hacemos y nos comprometemos al 100% con cada proyecto.</p>
+                </div>
+                
+                <div class="text-center p-6 bg-gris-claro rounded-lg">
+                    <div class="bg-azul-profesional text-white w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-star text-2xl"></i>
+                    </div>
+                    <h4 class="text-xl font-semibold text-gray-800 mb-2">Excelencia</h4>
+                    <p class="text-gray-600">Buscamos la mejora continua y los más altos estándares de calidad.</p>
+                </div>
+                
+                <div class="text-center p-6 bg-gris-claro rounded-lg">
+                    <div class="bg-verde-ambiental text-white w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-leaf text-2xl"></i>
+                    </div>
+                    <h4 class="text-xl font-semibold text-gray-800 mb-2">Sostenibilidad</h4>
+                    <p class="text-gray-600">Promovemos prácticas responsables para un futuro mejor.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Servicios -->
+    <section id="servicios" class="py-20 bg-gris-claro">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">Nuestros Servicios</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Ofrecemos soluciones integrales para transformar tu organización y potenciar su crecimiento sostenible.
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Consultoría en Modelos de Gestión -->
+                <div class="bg-white p-8 rounded-lg shadow-soft hover:shadow-lg transition duration-300">
+                    <div class="bg-azul-profesional text-white w-16 h-16 rounded-full flex items-center justify-center mb-6">
+                        <i class="fas fa-cogs text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-800 mb-4">Consultoría en Modelos de Gestión</h3>
+                    <ul class="text-gray-600 space-y-2 mb-6">
+                        <li>• Implementación ISO (9001, 14001, 45001)</li>
+                        <li>• Gestión por Procesos (BPM)</li>
+                        <li>• Sistemas de Gestión Sostenible</li>
+                        <li>• Auditorías y Certificaciones</li>
+                    </ul>
+                    <a href="#contacto" class="text-azul-profesional font-semibold hover:underline">Más información →</a>
+                </div>
+                
+                <!-- Transformación Digital -->
+                <div class="bg-white p-8 rounded-lg shadow-soft hover:shadow-lg transition duration-300">
+                    <div class="bg-verde-ambiental text-white w-16 h-16 rounded-full flex items-center justify-center mb-6">
+                        <i class="fas fa-robot text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-800 mb-4">Transformación Digital</h3>
+                    <ul class="text-gray-600 space-y-2 mb-6">
+                        <li>• Inteligencia Artificial aplicada</li>
+                        <li>• Desarrollo de software a medida</li>
+                        <li>• Automatización de procesos</li>
+                        <li>• Análisis de datos y BI</li>
+                    </ul>
+                    <a href="#contacto" class="text-verde-ambiental font-semibold hover:underline">Más información →</a>
+                </div>
+                
+                <!-- Desarrollo de Personas -->
+                <div class="bg-white p-8 rounded-lg shadow-soft hover:shadow-lg transition duration-300">
+                    <div class="bg-azul-profesional text-white w-16 h-16 rounded-full flex items-center justify-center mb-6">
+                        <i class="fas fa-users text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-800 mb-4">Desarrollo de Personas</h3>
+                    <ul class="text-gray-600 space-y-2 mb-6">
+                        <li>• Programas de liderazgo</li>
+                        <li>• Formación en trabajo en equipo</li>
+                        <li>• Capacitación a medida</li>
+                        <li>• Coaching ejecutivo</li>
+                    </ul>
+                    <a href="#contacto" class="text-azul-profesional font-semibold hover:underline">Más información →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Noticias -->
+    <section id="noticias" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">Noticias y Novedades</h2>
+                <p class="text-xl text-gray-600">Mantente al día con nuestras últimas publicaciones y eventos.</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <article class="bg-gris-claro rounded-lg overflow-hidden shadow-soft hover:shadow-lg transition duration-300">
+                    <img src="/placeholder.svg?height=200&width=300" alt="Taller de liderazgo" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <span class="text-sm text-azul-profesional font-semibold">15 Dic 2024</span>
+                        <h3 class="text-xl font-semibold text-gray-800 mt-2 mb-3">Nuevo Taller de Liderazgo Transformacional</h3>
+                        <p class="text-gray-600 mb-4">Descubre las claves del liderazgo del siglo XXI en nuestro próximo taller presencial.</p>
+                        <a href="#" class="text-verde-ambiental font-semibold hover:underline">Leer más →</a>
+                    </div>
+                </article>
+                
+                <article class="bg-gris-claro rounded-lg overflow-hidden shadow-soft hover:shadow-lg transition duration-300">
+                    <img src="/placeholder.svg?height=200&width=300" alt="Certificación ISO" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <span class="text-sm text-azul-profesional font-semibold">10 Dic 2024</span>
+                        <h3 class="text-xl font-semibold text-gray-800 mt-2 mb-3">Éxito en Certificación ISO 14001</h3>
+                        <p class="text-gray-600 mb-4">Acompañamos a otra empresa en su camino hacia la sostenibilidad ambiental.</p>
+                        <a href="#" class="text-verde-ambiental font-semibold hover:underline">Leer más →</a>
+                    </div>
+                </article>
+                
+                <article class="bg-gris-claro rounded-lg overflow-hidden shadow-soft hover:shadow-lg transition duration-300">
+                    <img src="/placeholder.svg?height=200&width=300" alt="IA empresarial" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <span class="text-sm text-azul-profesional font-semibold">5 Dic 2024</span>
+                        <h3 class="text-xl font-semibold text-gray-800 mt-2 mb-3">IA en la Gestión Empresarial</h3>
+                        <p class="text-gray-600 mb-4">Cómo la inteligencia artificial está revolucionando los procesos de negocio.</p>
+                        <a href="#" class="text-verde-ambiental font-semibold hover:underline">Leer más →</a>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contacto -->
+    <section id="contacto" class="py-20 bg-gris-claro">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">Contacto</h2>
+                <p class="text-xl text-gray-600">¿Listo para transformar tu organización? Conversemos.</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12">
+                <!-- Formulario -->
+                <div class="bg-white p-8 rounded-lg shadow-soft">
+                    <h3 class="text-2xl font-semibold text-gray-800 mb-6">Envíanos un mensaje</h3>
+                    <form class="space-y-6">
+                        <div>
+                            <label for="nombre" class="block text-sm font-medium text-gray-700 mb-2">Nombre completo</label>
+                            <input type="text" id="nombre" name="nombre" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-azul-profesional focus:border-transparent" required>
+                        </div>
+                        
+                        <div>
+                            <label for="correo" class="block text-sm font-medium text-gray-700 mb-2">Correo electrónico</label>
+                            <input type="email" id="correo" name="correo" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-azul-profesional focus:border-transparent" required>
+                        </div>
+                        
+                        <div>
+                            <label for="mensaje" class="block text-sm font-medium text-gray-700 mb-2">Mensaje</label>
+                            <textarea id="mensaje" name="mensaje" rows="5" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-azul-profesional focus:border-transparent" required></textarea>
+                        </div>
+                        
+                        <button type="submit" class="w-full bg-verde-ambiental text-white py-3 px-6 rounded-lg font-semibold hover:bg-green-600 transition duration-300">
+                            Enviar mensaje
+                        </button>
+                    </form>
+                </div>
+                
+                <!-- Información de contacto -->
+                <div>
+                    <h3 class="text-2xl font-semibold text-gray-800 mb-6">Información de contacto</h3>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-start space-x-4">
+                            <div class="bg-azul-profesional text-white w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-800">Dirección</h4>
+                                <p class="text-gray-600">Av. Principal 123, Ciudad, País</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start space-x-4">
+                            <div class="bg-verde-ambiental text-white w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-800">Teléfono</h4>
+                                <p class="text-gray-600">+1 (555) 123-4567</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start space-x-4">
+                            <div class="bg-azul-profesional text-white w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-800">Email</h4>
+                                <p class="text-gray-600">contacto@7plus.com</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start space-x-4">
+                            <div class="bg-verde-ambiental text-white w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-800">Horarios</h4>
+                                <p class="text-gray-600">Lun - Vie: 9:00 AM - 6:00 PM</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Mapa placeholder -->
+                    <div class="mt-8 bg-gray-300 h-64 rounded-lg flex items-center justify-center">
+                        <p class="text-gray-600">Mapa de Google Maps aquí</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-4 gap-8">
+                <!-- Logo y descripción -->
+                <div>
+                    <div class="bg-verde-ambiental text-white px-4 py-2 rounded-lg font-bold text-xl mb-4 inline-block">
+                        7 Plus
+                    </div>
+                    <p class="text-gray-300 leading-relaxed">
+                        Consultoría con propósito para transformar organizaciones hacia un futuro sostenible.
+                    </p>
+                </div>
+                
+                <!-- Enlaces rápidos -->
+                <div>
+                    <h4 class="font-semibold text-lg mb-4">Enlaces Rápidos</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#inicio" class="text-gray-300 hover:text-verde-ambiental transition duration-300">Inicio</a></li>
+                        <li><a href="#nosotros" class="text-gray-300 hover:text-verde-ambiental transition duration-300">Nosotros</a></li>
+                        <li><a href="#servicios" class="text-gray-300 hover:text-verde-ambiental transition duration-300">Servicios</a></li>
+                        <li><a href="#noticias" class="text-gray-300 hover:text-verde-ambiental transition duration-300">Noticias</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Servicios -->
+                <div>
+                    <h4 class="font-semibold text-lg mb-4">Servicios</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-300 hover:text-verde-ambiental transition duration-300">Consultoría ISO</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-verde-ambiental transition duration-300">Transformación Digital</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-verde-ambiental transition duration-300">Desarrollo de Personas</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-verde-ambiental transition duration-300">Políticas de Privacidad</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Redes sociales -->
+                <div>
+                    <h4 class="font-semibold text-lg mb-4">Síguenos</h4>
+                    <div class="flex space-x-4">
+                        <a href="#" class="bg-azul-profesional text-white w-10 h-10 rounded-full flex items-center justify-center hover:bg-blue-600 transition duration-300">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        <a href="#" class="bg-azul-profesional text-white w-10 h-10 rounded-full flex items-center justify-center hover:bg-blue-600 transition duration-300">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="bg-azul-profesional text-white w-10 h-10 rounded-full flex items-center justify-center hover:bg-blue-600 transition duration-300">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="bg-azul-profesional text-white w-10 h-10 rounded-full flex items-center justify-center hover:bg-blue-600 transition duration-300">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center">
+                <p class="text-gray-300">
+                    © 2024 7 Plus - Consultoría con Propósito. Todos los derechos reservados.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Botón flotante de WhatsApp -->
+    <a href="https://wa.me/1234567890" target="_blank" class="whatsapp-float">
+        <i class="fab fa-whatsapp" style="margin-top: 16px;"></i>
+    </a>
+
+    <script>
+        // Mobile menu toggle
+        document.getElementById('mobile-menu-btn').addEventListener('click', function() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Carousel functionality
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.carousel-item');
+        const totalSlides = slides.length;
+
+        function showSlide(index) {
+            slides.forEach(slide => slide.classList.remove('active'));
+            slides[index].classList.add('active');
+        }
+
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % totalSlides;
+            showSlide(currentSlide);
+        }
+
+        // Auto-advance carousel every 4 seconds
+        setInterval(nextSlide, 4000);
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Form submission
+        document.querySelector('form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('¡Gracias por tu mensaje! Te contactaremos pronto.');
+            this.reset();
+        });
+    </script>
+</body>
+</html>
